@@ -1,0 +1,16 @@
+[Unit]
+Description=Chisel server for Claude Remote
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+# 控制端口、认证需与本机 config.sh 一致。
+ExecStart=/usr/local/bin/chisel server --reverse --host 127.0.0.1 --port 39682 --auth user:change-me --keepalive 25s
+Restart=always
+RestartSec=3
+DynamicUser=yes
+NoNewPrivileges=yes
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target

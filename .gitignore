@@ -1,0 +1,23 @@
+# 本地合并归档
+.merge-backup/
+
+# 本机配置与认证材料
+config.sh
+id_ed25519
+id_ed25519.pub
+*.pem
+*.key
+.env
+config.local.sh
+.cookie_secret
+.htpasswd
+
+# 运行时文件
+*.log
+*.pid
+__pycache__/
+*.pyc
+
+# 重建页面时产生的中间文件
+index.html.injected
+index.html.with-toolbar

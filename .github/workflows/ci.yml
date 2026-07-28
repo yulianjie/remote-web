@@ -1,0 +1,26 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check Bash syntax
+        run: bash -n bin/*.sh config.example.sh
+
+      - name: Check JavaScript syntax
+        run: node --check mobile-toolbar.js
+
+      - name: Check Python syntax
+        run: python -m py_compile public-server/apply-cookie-auth.py tests/verify.py
+
+      - name: Verify repository consistency
+        run: python tests/verify.py

@@ -1,0 +1,12 @@
+# chisel 模式：控制路径转到 chisel server，其余请求转到反向数据端口。
+# 域名、路径和端口需与 config.sh 一致。
+
+cc.example.com {
+    handle /tunnel-change-me* {
+        reverse_proxy 127.0.0.1:39682
+    }
+
+    handle {
+        reverse_proxy 127.0.0.1:39681
+    }
+}

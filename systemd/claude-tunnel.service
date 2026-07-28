@@ -1,0 +1,14 @@
+[Unit]
+Description=Claude Remote reverse tunnel
+After=network-online.target claude-ttyd.service
+Wants=network-online.target
+Requires=claude-ttyd.service
+
+[Service]
+Type=simple
+ExecStart=%h/remote-web/bin/tunnel.sh
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=default.target
