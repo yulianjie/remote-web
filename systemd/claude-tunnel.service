@@ -3,12 +3,16 @@ Description=Claude Remote reverse tunnel
 After=network-online.target claude-ttyd.service
 Wants=network-online.target
 Requires=claude-ttyd.service
+StartLimitIntervalSec=60
+StartLimitBurst=5
 
 [Service]
 Type=simple
+ExecStartPre=%h/remote-web/bin/check-config.sh
 ExecStart=%h/remote-web/bin/tunnel.sh
-Restart=always
+Restart=on-failure
 RestartSec=5
+UMask=0077
 
 [Install]
 WantedBy=default.target

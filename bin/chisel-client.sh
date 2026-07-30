@@ -7,6 +7,7 @@ source "$DIR/config.sh"
 : "${CHISEL_DOMAIN:?config.sh 缺少 CHISEL_DOMAIN}"
 : "${CHISEL_PATH:?config.sh 缺少 CHISEL_PATH}"
 : "${CHISEL_AUTH:?config.sh 缺少 CHISEL_AUTH}"
+: "${CHISEL_FINGERPRINT:?config.sh 缺少 CHISEL_FINGERPRINT}"
 : "${TTYD_PORT:?config.sh 缺少 TTYD_PORT}"
 : "${REMOTE_PORT:?config.sh 缺少 REMOTE_PORT}"
 
@@ -16,7 +17,8 @@ if [ "${REMOTE_BIND:-127.0.0.1}" != "127.0.0.1" ]; then
 fi
 if [ "$CHISEL_DOMAIN" = "cc.example.com" ] \
   || [[ "$CHISEL_PATH" = *"change-me"* ]] \
-  || [[ "$CHISEL_AUTH" = *"change-me"* || "$CHISEL_AUTH" = *"请替换"* ]]; then
+  || [[ "$CHISEL_AUTH" = *"change-me"* || "$CHISEL_AUTH" = *"请替换"* ]] \
+  || [[ "$CHISEL_FINGERPRINT" = *"请替换"* ]]; then
   echo "chisel 配置仍是模板值，请编辑 config.sh。" >&2
   exit 1
 fi
@@ -34,8 +36,10 @@ if [ -z "$BIN" ]; then
   exit 1
 fi
 
+# chisel 原生支持从 AUTH 环境变量读取凭据，避免口令出现在 ps 的命令行参数中。
+export AUTH="$CHISEL_AUTH"
 exec "$BIN" client \
-  --auth "$CHISEL_AUTH" \
+  --fingerprint "$CHISEL_FINGERPRINT" \
   --keepalive 25s \
   --max-retry-interval 30s \
   "https://${CHISEL_DOMAIN}${CHISEL_PATH}" \

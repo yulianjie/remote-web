@@ -1,0 +1,5 @@
+{
+  "user:replace-with-a-long-random-password": [
+    "^R:127\\.0\\.0\\.1:39681$"
+  ]
+}

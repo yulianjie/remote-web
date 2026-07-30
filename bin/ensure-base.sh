@@ -7,7 +7,8 @@ source "$DIR/config.sh"
 TMUXCONF="$DIR/tmux.conf"
 
 if ! tmux has-session -t "$TMUX_SESSION" 2>/dev/null; then
-  tmux -f "$TMUXCONF" new-session -d -s "$TMUX_SESSION" -n home
+  tmux -f "$TMUXCONF" new-session -d -s "$TMUX_SESSION" -n home \
+    || tmux has-session -t "$TMUX_SESSION" 2>/dev/null
 fi
 
 # 常驻：阻塞直到 base 会话消失，systemd 会据此判断服务存活

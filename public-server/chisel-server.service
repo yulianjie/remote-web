@@ -4,13 +4,27 @@ After=network-online.target
 Wants=network-online.target
 
 [Service]
-# 控制端口、认证需与本机 config.sh 一致。
-ExecStart=/usr/local/bin/chisel server --reverse --host 127.0.0.1 --port 39682 --auth user:change-me --keepalive 25s
-Restart=always
+# /etc/chisel/server.key 必须持久化；users.json 只授权所需反向监听地址。
+LoadCredential=server-key:/etc/chisel/server.key
+LoadCredential=users:/etc/chisel/users.json
+ExecStart=/usr/local/bin/chisel server --reverse --host 127.0.0.1 --port 39682 --keyfile ${CREDENTIALS_DIRECTORY}/server-key --authfile ${CREDENTIALS_DIRECTORY}/users --keepalive 25s
+Restart=on-failure
 RestartSec=3
 DynamicUser=yes
 NoNewPrivileges=yes
 PrivateTmp=yes
+PrivateDevices=yes
+ProtectSystem=strict
+ProtectHome=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+SystemCallArchitectures=native
+UMask=0077
 
 [Install]
 WantedBy=multi-user.target

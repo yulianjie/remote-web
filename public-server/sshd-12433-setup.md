@@ -26,7 +26,15 @@ ss -tlnp | grep -E ':(22|12433)'     # 应看到两个端口都在听
   ```
 
 ## 3. 免密登录
-`~/remote-web/id_ed25519` 是连接公网机器用的密钥，其公钥需提前加入公网机器的授权列表。
+`~/remote-web/id_ed25519` 是连接公网机器用的密钥。不要直接写入一个不受限的
+`authorized_keys` 条目；应限制为指定的回环反向端口，并禁止交互 Shell：
+
+```text
+restrict,port-forwarding,permitlisten="127.0.0.1:39681" ssh-ed25519 AAAA... remote-web
+```
+
+同时从可信渠道核验公网机器 SSH 主机指纹，将主机密钥写入
+`SSH_KNOWN_HOSTS`，然后保持 `SSH_STRICT_HOST_KEY_CHECKING="yes"`。
 
 ## 4. 部署网页反代（走443，不受影响）
 用同目录 `Caddyfile` 或 `nginx-claude.conf`，反代到 `127.0.0.1:39681`。

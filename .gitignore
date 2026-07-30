@@ -21,3 +21,6 @@ __pycache__/
 # 重建页面时产生的中间文件
 index.html.injected
 index.html.with-toolbar
+.rebuild-index.*/
+.claude/
+.opencode/

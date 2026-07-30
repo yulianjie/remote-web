@@ -8,7 +8,8 @@ TMUXCONF="$DIR/tmux.conf"
 
 # 确保 base 会话存在（承载所有 claude 窗口，持久存在）
 if ! tmux has-session -t "$TMUX_SESSION" 2>/dev/null; then
-  tmux -f "$TMUXCONF" new-session -d -s "$TMUX_SESSION" -n home
+  tmux -f "$TMUXCONF" new-session -d -s "$TMUX_SESSION" -n home \
+    || tmux has-session -t "$TMUX_SESSION" 2>/dev/null
 fi
 
 # 直接接入 base 会话；多客户端会镜像同一画面

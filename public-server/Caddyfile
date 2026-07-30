@@ -1,5 +1,12 @@
 # SSH 隧道模式。域名和端口需与 config.sh 一致。
 
 cc.example.com {
+    header {
+        Strict-Transport-Security "max-age=31536000"
+        X-Content-Type-Options "nosniff"
+        Referrer-Policy "no-referrer"
+        X-Frame-Options "DENY"
+        Cache-Control "no-store"
+    }
     reverse_proxy 127.0.0.1:39681
 }

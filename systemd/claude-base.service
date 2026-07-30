@@ -1,11 +1,15 @@
 [Unit]
 Description=Claude Remote persistent tmux session
+StartLimitIntervalSec=60
+StartLimitBurst=5
 
 [Service]
 Type=simple
+ExecStartPre=%h/remote-web/bin/check-config.sh
 ExecStart=%h/remote-web/bin/ensure-base.sh
 Restart=always
 RestartSec=3
+UMask=0077
 
 [Install]
 WantedBy=default.target

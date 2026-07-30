@@ -7,6 +7,7 @@ source "$DIR/config.sh"
 exec ttyd \
   -i 127.0.0.1 -p "$TTYD_PORT" \
   -c "${TTYD_USER}:${TTYD_PASS}" \
+  -O \
   -W \
   -I "$DIR/index.html" \
   -t titleFixed="Claude Code 远程" \

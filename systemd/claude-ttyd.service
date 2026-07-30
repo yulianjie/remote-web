@@ -2,12 +2,16 @@
 Description=Claude Remote ttyd
 After=network.target claude-base.service
 Requires=claude-base.service
+StartLimitIntervalSec=60
+StartLimitBurst=5
 
 [Service]
 Type=simple
+ExecStartPre=%h/remote-web/bin/check-config.sh
 ExecStart=%h/remote-web/bin/start-ttyd.sh
-Restart=always
+Restart=on-failure
 RestartSec=3
+UMask=0077
 
 [Install]
 WantedBy=default.target
