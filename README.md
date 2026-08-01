@@ -1,5 +1,5 @@
 # Remote Web for Claude Code
-
+![preview.png](image/preview.png)
 在浏览器或手机上安全访问本机 Claude Code 会话。统一实现包含：
 
 - ttyd 网页终端与 tmux 持久会话；
